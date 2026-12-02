@@ -4,6 +4,7 @@ Protótipo funcional de sistema web corporativo desenvolvido para a **Situação
 
 - **Aluno:** Emerson Martin Amin Junior
 - **Contextualização:** Primeiro módulo do sistema interno desenvolvido pela **NovaWeb Studio** para informatização dos processos internos de um cliente corporativo.
+- **Visualização online (GitHub Pages):** https://martinamin93-bit.github.io/novaweb-sa02/
 
 ---
 
