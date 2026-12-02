@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perfil do usuário autenticado e área de consulta de ativos internos com tabela e pesquisa — NovaWeb Gestão.">
+    <title>Perfil e Consulta — NovaWeb Gestão Interna</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-nw" aria-label="Navegação principal">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="perfil.html">
+                    <img src="img/logo-novaweb-branco.svg" alt="NovaWeb Gestão Interna" class="navbar-nw-logo" width="180" height="36">
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Alternar menu de navegação"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#secaoPerfil">Meu Perfil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#secaoConsulta">Consulta de Ativos</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="navbar-usuario-info d-none d-md-inline" id="navNomeUsuario">Emerson Martin Amin Junior</span>
+                        <button type="button" id="btnSair" class="btn btn-sair">Sair</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container conteudo-principal flex-grow-1">
+        <div class="row g-4 align-items-start">
+            <!-- Coluna esquerda: Perfil do Usuário Autenticado -->
+            <aside class="col-lg-4" id="secaoPerfil" aria-labelledby="tituloPerfil">
+                <article class="card-nw">
+                    <div class="perfil-capa" aria-hidden="true"></div>
+                    <div class="perfil-corpo">
+                        <div class="perfil-avatar-wrap">
+                            <img
+                                src="img/avatar-usuario.webp"
+                                alt="Foto de perfil do usuário autenticado"
+                                class="perfil-avatar"
+                                width="108"
+                                height="108"
+                            >
+                        </div>
+
+                        <h1 id="tituloPerfil" class="perfil-nome">Emerson Martin Amin Junior</h1>
+                        <p id="perfilCargo" class="perfil-cargo">Desenvolvedor Web Júnior</p>
+                        <span class="badge-conta-ativa">● Conta ativa</span>
+
+                        <ul class="perfil-detalhes">
+                            <li>
+                                <span class="perfil-detalhe-rotulo">Matrícula</span>
+                                <span class="perfil-detalhe-valor" id="perfilMatricula">NW-2026-041</span>
+                            </li>
+                            <li>
+                                <span class="perfil-detalhe-rotulo">Departamento</span>
+                                <span class="perfil-detalhe-valor" id="perfilDepartamento">Tecnologia &amp; Sistemas</span>
+                            </li>
+                            <li>
+                                <span class="perfil-detalhe-rotulo">E-mail corporativo</span>
+                                <span class="perfil-detalhe-valor" id="perfilEmail">emerson.amin@novaweb.com.br</span>
+                            </li>
+                            <li>
+                                <span class="perfil-detalhe-rotulo">Telefone interno</span>
+                                <span class="perfil-detalhe-valor" id="perfilTelefone">(17) 99123-4567</span>
+                            </li>
+                            <li>
+                                <span class="perfil-detalhe-rotulo">Unidade</span>
+                                <span class="perfil-detalhe-valor" id="perfilUnidade">Olímpia / SP</span>
+                            </li>
+                            <li>
+                                <span class="perfil-detalhe-rotulo">Último acesso</span>
+                                <span class="perfil-detalhe-valor" id="perfilUltimoAcesso">01/12/2026</span>
+                            </li>
+                        </ul>
+
+                        <p class="perfil-bio" id="perfilBio">
+                            Responsável pela informatização dos processos internos e manutenção do portal corporativo da NovaWeb Studio.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="btn btn-nw-escuro w-100"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalEditarPerfil"
+                        >
+                            Editar meus dados
+                        </button>
+                    </div>
+                </article>
+            </aside>
+
+            <!-- Coluna direita: Indicadores + Área de Consulta com Tabela e Pesquisa -->
+            <section class="col-lg-8" id="secaoConsulta" aria-labelledby="tituloConsulta">
+                <!-- Indicadores resumidos -->
+                <div class="row g-3 mb-4" aria-label="Resumo dos registros cadastrados">
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card">
+                            <div class="kpi-rotulo">Total de ativos</div>
+                            <div class="kpi-valor kpi-total" id="kpiTotal">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card">
+                            <div class="kpi-rotulo">Ativos</div>
+                            <div class="kpi-valor kpi-ativo" id="kpiAtivos">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card">
+                            <div class="kpi-rotulo">Manutenção</div>
+                            <div class="kpi-valor kpi-manutencao" id="kpiManutencao">0</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card">
+                            <div class="kpi-rotulo">Pendentes</div>
+                            <div class="kpi-valor kpi-pendente" id="kpiPendentes">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card da área de consulta -->
+                <div class="card-nw">
+                    <div class="consulta-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <div>
+                            <h2 id="tituloConsulta" class="consulta-titulo">Consulta de Equipamentos e Ativos Internos</h2>
+                            <p class="consulta-subtitulo">Pesquise instantaneamente por código, equipamento, categoria, setor ou responsável.</p>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-nw-primario btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalNovoAtivo"
+                        >
+                            + Novo registro
+                        </button>
+                    </div>
+
+                    <!-- Barra de pesquisa e filtros -->
+                    <form id="formFiltros" class="consulta-filtros" role="search" aria-label="Filtrar tabela de ativos">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-5">
+                                <label for="campoPesquisa" class="form-label campo-label">Pesquisar na tabela</label>
+                                <div class="campo-pesquisa-wrap">
+                                    <span class="campo-pesquisa-icone" aria-hidden="true">&#128269;</span>
+                                    <input
+                                        type="search"
+                                        id="campoPesquisa"
+                                        class="form-control campo-input campo-pesquisa-input"
+                                        placeholder="Ex.: Notebook, TI, NW-001..."
+                                        aria-label="Pesquisar equipamentos por código, nome, categoria, setor ou responsável"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-3">
+                                <label for="filtroCategoria" class="form-label campo-label">Categoria</label>
+                                <select id="filtroCategoria" class="form-select campo-input">
+                                    <option value="">Todas</option>
+                                    <option value="Informática">Informática</option>
+                                    <option value="Periféricos">Periféricos</option>
+                                    <option value="Redes">Redes</option>
+                                    <option value="Escritório">Escritório</option>
+                                    <option value="Audiovisual">Audiovisual</option>
+                                    <option value="Energia">Energia</option>
+                                </select>
+                            </div>
+
+                            <div class="col-sm-6 col-md-2">
+                                <label for="filtroStatus" class="form-label campo-label">Status</label>
+                                <select id="filtroStatus" class="form-select campo-input">
+                                    <option value="">Todos</option>
+                                    <option value="Ativo">Ativo</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                    <option value="Pendente">Pendente</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2 d-grid">
+                                <button type="button" id="btnLimparFiltros" class="btn btn-outline-secondary campo-input">
+                                    Limpar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Tabela responsiva -->
+                    <div class="consulta-tabela-wrap">
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle tabela-nw" aria-describedby="contadorResultados">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Código</th>
+                                        <th scope="col">Equipamento / Item</th>
+                                        <th scope="col">Categoria</th>
+                                        <th scope="col">Setor</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col" class="text-end">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabelaAtivos">
+                                    <!-- Preenchido dinamicamente por js/perfil.js -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="estadoVazio" class="estado-vazio oculto" role="status" aria-live="polite">
+                            <p class="fw-semibold mb-1">Nenhum registro encontrado para os filtros informados.</p>
+                            <p class="small mb-0">Tente outro termo de pesquisa ou clique em "Limpar" para visualizar todos os itens.</p>
+                        </div>
+
+                        <div class="rodape-tabela">
+                            <span id="contadorResultados" aria-live="polite">Carregando registros...</span>
+                            <span>Atualização em tempo real · Layout responsivo Bootstrap 5</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="rodape-sistema">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span><strong>NovaWeb Gestão Interna</strong> · Desenvolvido por Emerson Martin Amin Junior</span>
+            <span>Fatec Olímpia · DSM · Desenvolvimento Web I — Situação de Aprendizagem 02</span>
+        </div>
+    </footer>
+
+    <!-- Modal: Editar Perfil do Usuário -->
+    <div class="modal fade" id="modalEditarPerfil" tabindex="-1" aria-labelledby="tituloModalPerfil" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-5" id="tituloModalPerfil">Editar dados do perfil</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <form id="formEditarPerfil" novalidate>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="editNome" class="form-label campo-label">Nome completo</label>
+                            <input type="text" id="editNome" class="form-control campo-input" required>
+                            <span id="erroEditNome" class="mensagem-erro"></span>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="editCargo" class="form-label campo-label">Cargo</label>
+                                <input type="text" id="editCargo" class="form-control campo-input" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editDepartamento" class="form-label campo-label">Departamento</label>
+                                <input type="text" id="editDepartamento" class="form-control campo-input" required>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="editTelefone" class="form-label campo-label">Telefone interno</label>
+                                <input type="tel" id="editTelefone" class="form-control campo-input" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editUnidade" class="form-label campo-label">Unidade</label>
+                                <input type="text" id="editUnidade" class="form-control campo-input" required>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label for="editBio" class="form-label campo-label">Resumo profissional</label>
+                            <textarea id="editBio" class="form-control campo-input" rows="3" maxlength="200"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-nw-primario">Salvar alterações</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detalhes do Ativo -->
+    <div class="modal fade" id="modalDetalhesAtivo" tabindex="-1" aria-labelledby="tituloModalDetalhes" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-5" id="tituloModalDetalhes">Detalhes do registro</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body" id="corpoModalDetalhes"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-nw-escuro" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Novo Registro na Tabela -->
+    <div class="modal fade" id="modalNovoAtivo" tabindex="-1" aria-labelledby="tituloModalNovo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title fs-5" id="tituloModalNovo">Cadastrar novo ativo interno</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <form id="formNovoAtivo" novalidate>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="novoNome" class="form-label campo-label">Nome do equipamento / item</label>
+                            <input type="text" id="novoNome" class="form-control campo-input" placeholder="Ex.: Teclado Mecânico Logitech" required>
+                            <span id="erroNovoNome" class="mensagem-erro"></span>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="novoCategoria" class="form-label campo-label">Categoria</label>
+                                <select id="novoCategoria" class="form-select campo-input" required>
+                                    <option value="Informática">Informática</option>
+                                    <option value="Periféricos">Periféricos</option>
+                                    <option value="Redes">Redes</option>
+                                    <option value="Escritório">Escritório</option>
+                                    <option value="Audiovisual">Audiovisual</option>
+                                    <option value="Energia">Energia</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="novoStatus" class="form-label campo-label">Status</label>
+                                <select id="novoStatus" class="form-select campo-input" required>
+                                    <option value="Ativo">Ativo</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                    <option value="Pendente">Pendente</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="novoSetor" class="form-label campo-label">Setor</label>
+                                <input type="text" id="novoSetor" class="form-control campo-input" placeholder="Ex.: Desenvolvimento" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="novoResponsavel" class="form-label campo-label">Responsável</label>
+                                <input type="text" id="novoResponsavel" class="form-control campo-input" placeholder="Ex.: Emerson Amin" required>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label for="novoObs" class="form-label campo-label">Observações</label>
+                            <textarea id="novoObs" class="form-control campo-input" rows="2" placeholder="Informações adicionais de patrimônio"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-nw-primario">Adicionar à tabela</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="js/perfil.js"></script>
+</body>
+</html>
